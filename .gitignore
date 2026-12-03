@@ -1,23 +1,62 @@
-# Defense-in-depth root ignore rules (mirrors meal-planner/.gitignore)
-# Never commit secrets or local environment files
+# Secrets & local environment files (NEVER commit)
 .env
 .env.*
 !.env.example
 *.pem
 *-key.json
 credentials*.json
+my_env.tfvars
 
-# Virtual environments & caches
-.venv/
-.venv*/
+# Python & virtual environments
 __pycache__/
 *.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.venv/
+.venv*/
+env/
+venv/
+ENV/
 .pytest_cache/
 .ruff_cache/
+.mypy_cache/
+.ty/
+.coverage
+htmlcov/
+.hypothesis/
 
-# Local SQLite databases, trace logs & eval artifacts
+# Local SQLite databases, OpenTelemetry trace logs & eval artifacts
 *.db
 *.db-*
+data/*.db
+data/*.db-*
 logs/
 artifacts/
+
+# ADK & agents-cli local state
+.adk/
 .google-agents-cli/
+.agents-cli-scripts/
+.saved_chats
+deployment_metadata.json.lock
+/.agents-cli-original/
+
+# Terraform state
+.terraform*
+.Terraform*
+*.tfstate
+*.tfstate.*
+
+# OS & Editor clutter
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
