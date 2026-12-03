@@ -1,0 +1,21 @@
+name: meal-planner
+acli_version: 1.13.0
+agent_directory: app
+region: us-east1
+base_template: adk_python
+generated_at: '2026-11-25T01:27:59.853784+00:00'
+language: python
+framework: google-adk
+create_params:
+  root_agent_name: meal_planner
+  app_name: app
+  deployment_target: cloud_run
+  session_type: cloud_sql
+  cicd_runner: github_actions
+  is_a2a: true
+  agent_gateway: false
+  agent_guidance_filename: GEMINI.md
+  agent_runtime:
+    identity_default: agent_identity
+  cloud_run:
+    identity_default: agent_identity
